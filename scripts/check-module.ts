@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Fleet Maintenance Management";
 const MODULE_SLUG = "fleet-maintenance-management";
-const KEY_ENTITIES: string[] = ["Vehicle","Department","Location","Meter Reading","Maintenance Schedule","Service Task","Work Order","Work Order Task","Vendor","Part","Work Order Part","Vehicle Renewal","Maintenance Program","Maintenance Program Task","Vehicle Issue","Driver","Technician","Inspection Form","Vehicle Inspection","Inspection Form Item","Inspection Result","Fuel Entry","Vehicle Assignment","Annual Inspection","Labor Entry","Stock Movement","Vehicle Disposal","Inspection Schedule","Warranty","Parts Purchase Order","Parts Purchase Order Line"];
+const KEY_ENTITIES: string[] = ["Vehicles","Departments","Locations","Maintenance Schedules","Meter Readings","Service Tasks","Work Orders","Work Order Tasks","Issues","Inspection Form Items","Inspection Forms","Inspection Results","Inspections","Vendors","Vehicle Renewals","Drivers","Vehicle Assignments","Fuel Entries","Maintenance Programs","Program Services","Stock Levels","Stock Movements","Parts","Stockrooms","Work Order Parts","Labor Entries","Technicians","Warranties","Accidents","Vehicle Expenses","Inspection Schedules","Recalls","Vehicle Recalls","Fault Codes","Purchase Orders","Purchase Order Lines","Downtime Periods"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

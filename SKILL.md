@@ -4,12 +4,13 @@ description: >-
   Build a free Fleet Maintenance Management module on Semantius. Use for
   requests to build a Fleet Maintenance Management, vehicle maintenance,
   vehicle repair or preventive maintenance system, in any wording. Typical
-  entities: Vehicle, Department, Location, Meter Reading, Maintenance
-  Schedule, Service Task, Work Order, Work Order Task, Vendor, Part, Work
-  Order Part, Vehicle Renewal, Maintenance Program, Maintenance Program Task,
-  Vehicle Issue, Driver, Technician, Inspection Form, Vehicle Inspection,
-  Inspection Form Item, Inspection Result, Fuel Entry. Agent-first system of
-  record: entities, relationships, roles, permissions, rules and business
+  entities: Vehicles, Departments, Locations, Maintenance Schedules, Meter
+  Readings, Service Tasks, Work Orders, Work Order Tasks, Issues, Inspection
+  Form Items, Inspection Forms, Inspection Results, Inspections, Vendors,
+  Vehicle Renewals, Drivers, Vehicle Assignments, Fuel Entries, Maintenance
+  Programs, Program Services, Stock Levels, Stock Movements, Parts,
+  Stockrooms, Work Order Parts, Labor Entries, Technicians. Agent-first system
+  of record: entities, relationships, roles, permissions, rules and business
   logic, from a data model driven by metadata.
 ---
 
@@ -30,48 +31,47 @@ against the user's instance.
 
 **Core:**
 
-- Vehicle register. Entities: Vehicle, Department, Location. Enums: Vehicle
-  Type.
-- Meter readings. Entities: Meter Reading.
-- Preventive maintenance schedules. Entities: Maintenance Schedule, Service
-  Task, Meter Reading.
-- Work orders. Entities: Work Order, Work Order Task, Service Task. Enums:
-  Issue Priority, Repair Reason.
+- Vehicle register. Entities: Vehicles, Departments, Locations. Enums: Fuel
+  Type, Vehicle Type.
+- Preventive maintenance. Entities: Maintenance Schedules, Meter Readings,
+  Service Tasks. Enums: Meter Type.
+- Work orders. Entities: Work Orders, Service Tasks, Work Order Tasks.
+  Enums: Repair Priority, Repair Reason.
+- Meter readings. Entities: Meter Readings. Enums: Meter Type.
+- Issues. Entities: Issues. Enums: Repair Priority.
+- Vehicle inspections. Entities: Inspection Form Items, Inspection Forms,
+  Inspection Results, Inspections, Issues. Enums: Inspection Type.
 
 **Common:**
 
-- Outside shop repairs. Entities: Vendor, Work Order, Work Order Task.
-- Parts used on repairs. Entities: Part, Work Order Part, Work Order. Enums:
-  Part Category.
-- Registration and permit renewals. Entities: Vehicle Renewal. Enums:
-  Renewal Type.
-- Shared maintenance programs. Entities: Maintenance Program, Maintenance
-  Program Task, Maintenance Schedule, Meter Reading, Service Task. Enums:
-  Vehicle Type.
-- Problem reports. Entities: Vehicle Issue, Driver, Work Order. Enums: Issue
-  Priority.
-- Technician work assignment. Entities: Technician, Work Order, Work Order
-  Task.
-- Driver vehicle inspections. Entities: Inspection Form, Vehicle Inspection,
-  Driver, Inspection Form Item, Inspection Result, Vehicle Issue.
-- Fuel records. Entities: Fuel Entry, Driver, Meter Reading. Enums: Fuel
-  Type.
+- Outside repairs. Entities: Vendors, Work Orders. Enums: Vendor Type.
+- Vehicle renewals. Entities: Vehicle Renewals. Enums: Renewal Type.
+- Vehicle assignments. Entities: Drivers, Vehicle Assignments.
+- Fuel tracking. Entities: Fuel Entries, Meter Readings. Enums: Fuel Type,
+  Meter Type.
+- Maintenance programs. Entities: Maintenance Programs, Maintenance
+  Schedules, Program Services, Service Tasks. Enums: Meter Type, Vehicle Type.
+- Parts inventory. Entities: Stock Levels, Stock Movements, Locations,
+  Parts, Stockrooms, Work Order Parts, Work Orders. Enums: Part Category,
+  Stock Movement Reason.
+- Parts used on repairs. Entities: Parts, Work Order Parts, Work Orders.
+  Enums: Part Category.
+- Technician labor time. Entities: Labor Entries, Technicians, Work Order
+  Tasks, Work Orders. Enums: Labor Type.
 
 **Also available:**
 
-- Vehicle assignments. Entities: Vehicle Assignment, Driver.
-- Annual safety inspections. Entities: Annual Inspection, Technician,
-  Vendor.
-- Technician labor time. Entities: Labor Entry, Technician, Work Order, Work
-  Order Task.
-- Parts stock. Entities: Stock Movement, Part. Enums: Part Category, Stock
-  Movement Reason.
-- Vehicle sale and disposal. Entities: Vehicle Disposal.
-- Inspection schedules. Entities: Inspection Schedule, Inspection Form,
-  Vehicle Inspection.
-- Warranty coverage. Entities: Warranty, Meter Reading.
-- Parts purchase orders. Entities: Parts Purchase Order, Parts Purchase
-  Order Line, Part, Vendor.
+- Warranties. Entities: Warranties, Parts.
+- Accidents. Entities: Accidents, Drivers. Enums: Accident Type.
+- Vehicle expenses. Entities: Vehicle Expenses, Vendors. Enums: Expense
+  Type.
+- Inspection schedules. Entities: Inspection Schedules, Inspection Forms,
+  Inspections.
+- Recalls. Entities: Recalls, Vehicle Recalls.
+- Engine fault codes. Entities: Fault Codes, Issues.
+- Purchase orders. Entities: Purchase Orders, Parts, Purchase Order Lines,
+  Vendors.
+- Vehicle downtime. Entities: Downtime Periods. Enums: Downtime Reason.
 
 **On request:**
 
@@ -80,56 +80,56 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Other vehicle costs. Entities: Vehicle Expense.
-- Work order templates. Entities: Part, Service Task, Work Order, Work
-  Order Part, Work Order Task, Work Order Template, Work Order Template
-  Line.
-- Accident records. Entities: Driver, Vehicle Accident, Work Order.
-- Engine fault codes. Entities: Vehicle Fault, Work Order.
-- Standard repair codes. Entities: Repair Code, Work Order, Work Order
-  Task.
-- Vehicle downtime. Entities: Downtime Period.
-- Parts stock counts. Entities: Part, Stock Count, Stock Count Line, Stock
-  Movement.
-- Vehicle recalls. Entities: Recall, Vehicle Recall, Work Order.
-- Equipment and tools. Entities: Tool.
-- Repair estimates and approval. Entities: Repair Estimate, Repair
-  Estimate Line, Vendor, Work Order.
-- Charging repairs to departments. Entities: Department, Department
-  Charge, Work Order.
-- Maintenance budgets. Entities: Department, Maintenance Budget, Work
-  Order.
-- Roadside inspection reports. Entities: Driver, Roadside Inspection,
-  Roadside Violation, Work Order.
-- Supplier part prices. Entities: Part, Supplier Part, Vendor.
-- Tire tracking. Entities: Tire, Tire Check, Tire Mounting.
-- Vehicle leases and loans. Entities: Meter Reading, Vehicle Lease,
-  Vendor.
-- Vehicle replacement planning. Entities: Replacement Plan.
-- Roadside breakdowns. Entities: Driver, Roadside Breakdown, Vendor, Work
-  Order.
-- Part warranties. Entities: Meter Reading, Part, Warranty, Work Order,
-  Work Order Part.
-- Shop scheduling. Entities: Service Appointment, Service Bay, Work Order.
-- Own fuel tanks. Entities: Fuel Delivery, Fuel Entry, Fuel Tank.
-- Parts requests. Entities: Part, Parts Request, Technician, Work Order.
-- Warranty claims. Entities: Vendor, Warranty, Warranty Claim, Work Order.
-- Core returns. Entities: Core Return, Part, Vendor.
-- Invoicing customers for repairs. Entities: Customer, Customer Invoice,
-  Customer Invoice Line, Work Order.
-- Major component tracking. Entities: Component Installation, Vehicle
-  Component.
-- Part kits. Entities: Part, Part Kit, Part Kit Item, Work Order, Work
-  Order Part.
-- Pool vehicle reservations. Entities: Driver, Vehicle Reservation.
-- Repair campaigns. Entities: Repair Campaign, Repair Campaign Vehicle,
-  Work Order.
-- Technician qualifications. Entities: Technician, Technician
-  Qualification.
-- Trip logs. Entities: Driver, Trip Log.
-- Wheel position layouts. Entities: Axle Configuration, Tire, Tire
-  Mounting.
-- Technician shifts. Entities: Technician, Technician Shift.
+- Repair estimates. Entities: Repair Estimate Lines, Repair Estimates,
+  Vendors, Work Orders.
+- Replacement plans. Entities: Replacement Plans.
+- Vehicle disposals. Entities: Vehicle Disposals.
+- Work order templates. Entities: Parts, Service Tasks, Template Parts,
+  Template Tasks, Work Order Parts, Work Order Tasks, Work Order Templates,
+  Work Orders.
+- Shop scheduling. Entities: Locations, Service Appointments, Service
+  Bays, Work Orders.
+- Driver licenses. Entities: Driver Licenses, Drivers.
+- Repair invoices. Entities: Repair Invoices, Vendors, Work Orders.
+- Technician certifications. Entities: Technician Certifications,
+  Technicians.
+- Vehicle leases. Entities: Vehicle Leases, Vendors.
+- Tire tracking. Entities: Tire Installations, Tire Readings, Tires.
+- Equipment. Entities: Equipment.
+- Stock counts. Entities: Parts, Stock Count Lines, Stock Counts, Stock
+  Levels, Stock Movements, Stockrooms.
+- Maintenance budgets. Entities: Departments, Maintenance Budgets, Work
+  Orders.
+- Roadside inspections. Entities: Roadside Inspections, Roadside
+  Violations.
+- Trip logs. Entities: Drivers, Trips.
+- Warranty claims. Entities: Vendors, Warranties, Warranty Claims, Work
+  Orders.
+- Part requests. Entities: Part Requests, Parts, Work Orders.
+- Shop tools. Entities: Technicians, Tool Checkouts, Tools.
+- Repair codes. Entities: VMRS Codes, Work Order Tasks, Work Orders.
+- Vehicle reservations. Entities: Drivers, Vehicle Reservations.
+- Part kits. Entities: Part Kit Items, Part Kits, Parts, Work Order Parts,
+  Work Orders.
+- Road calls. Entities: Road Calls, Vendors.
+- Approval rules. Entities: Approval Rules, Work Orders.
+- Tickets and violations. Entities: Drivers, Traffic Tickets.
+- Vendor part prices. Entities: Parts, Vendor Part Prices, Vendors.
+- Charging entries. Entities: Charging Entries.
+- Core returns. Entities: Core Returns, Parts, Vendors.
+- Department chargebacks. Entities: Department Chargebacks, Departments,
+  Work Orders.
+- Repair billing. Entities: Customers, Departments, Invoice Lines,
+  Invoices, Work Orders.
+- Fuel tanks. Entities: Fuel Deliveries, Fuel Entries, Fuel Tanks.
+- Repair campaigns. Entities: Campaign Vehicles, Repair Campaigns.
+- Satisfaction surveys. Entities: Survey Responses, Work Orders.
+- Technician shifts. Entities: Technician Shifts, Technicians.
+- Axle configurations. Entities: Axle Configurations, Tire Installations,
+  Tires.
+- Equipment assignments. Entities: Equipment, Equipment Assignments.
+- Stock transfers. Entities: Parts, Stock Levels, Stock Transfers,
+  Stockrooms.
 
 **Related domains:**
 
@@ -138,26 +138,69 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Telematics and GPS Tracking (Driver, Vehicle)
-- Driver Safety and Compliance (Driver)
-- Dispatch and Route Planning (Customer, Department, Driver, Location,
-  Vehicle)
-- Insurance and Claims
-- Accounting (Customer, Department, Location, Vehicle, Vendor)
-- Human Resources (Department, Location)
-- Motor Pool Booking (Vehicle)
+- Vehicle tracking and telematics (Drivers)
+- Dispatch and route planning (Departments, Drivers, Locations, Vendors)
+- Driver safety and compliance (Drivers)
+- Accounting (Customers, Departments, Locations, Vendors)
+- Insurance claims
+- Fuel tax reporting
+- Human resources and payroll (Departments, Locations)
 
 Similar products: AUTOsist, Fleetio, RTA Fleet360, Whip Around, Samsara,
-Simply Fleet, Fleet Maintenance Pro, Cetaris, Eptura Asset.
+Simply Fleet, Fleet Maintenance Pro, Fullbay.
 
 **Notes (modeling facts the build applies):**
 
-- Vehicle Inspection records which driver reviewed the last report before
-  driving, and when (motor carrier safety rules).
-- Annual Inspection keeps the inspection report as a file (motor carrier
-  safety rules).
-- Vehicle Disposal keeps a copy of the written odometer statement given to
-  the buyer (odometer disclosure law).
+- Issue records who certified that the defect was repaired or needed no
+  repair, and when (federal motor carrier safety rules).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- VIN lookup (Vehicles): Fill in the make, model, year and specifications
+  of a vehicle from an outside VIN database.
+- Odometer sync (Meter Readings, Vehicles): Take odometer and engine hours
+  from the vehicle tracking provider every day.
+- Fuel card import (Fuel Entries): Take fuel purchases from the fuel card
+  provider.
+- Fault codes from tracking devices (Fault Codes, Vehicles): Take engine
+  fault codes from the vehicle tracking provider as they occur.
+- Recall lookup (Recalls, Vehicle Recalls, Vehicles): Check the vehicles
+  regularly against the manufacturer or federal recall data.
+- Invoice scanning (Work Orders): Read a photo or PDF of an outside shop's
+  invoice and fill in the work order from it.
+- Work orders created when service is due (Maintenance Schedules, Work
+  Orders): Create a work order by itself when a maintenance schedule comes
+  due.
+- Barcode scanning of parts (Parts, Stock Levels): Scan a barcode with a
+  phone or scanner to find, use or count a part.
+- Inspections without a connection (Inspection Results, Inspections): Let
+  drivers fill in an inspection on a phone without a connection and send it
+  later.
+- Factory maintenance schedule lookup (Maintenance Schedules, Vehicles):
+  Take the recommended service intervals of a vehicle from the
+  manufacturer's data.
+- Costs to accounting (Purchase Orders, Work Orders): Send approved
+  repair, parts and purchase costs to the accounting system.
+- Inspection reports from telematics (Inspections, Issues): Take driver
+  inspection reports and defects made in the tracking provider's driver app.
+- Outside shop repair feed (Repair Estimates, Vendors, Work Orders):
+  Exchange estimates, approvals and invoices electronically with outside
+  repair shops.
+- Parts supplier ordering (Parts, Purchase Orders): Look up prices and
+  stock in a parts supplier's catalog and send the order to it.
+- Labor time guide lookup (Work Order Tasks, Work Order Templates): Look
+  up the standard repair time for a job in an outside labor guide.
+- Tolls and tickets from a service provider (Traffic Tickets, Vehicle
+  Expenses): Take toll and ticket notices for the license plates from a
+  provider that collects them.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -231,19 +274,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Other vehicle costs, Work order templates, Accident records, Engine fault
-   codes, Standard repair codes and 28 more. Just ask if you want to see the
+   Repair estimates, Replacement plans, Vehicle disposals, Work order
+   templates, Shop scheduling and 31 more. Just ask if you want to see the
    full list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Outside shop repairs, Parts used
-   on repairs, Registration and permit renewals, Shared maintenance
-   programs, Problem reports, Technician work assignment, Driver vehicle
-   inspections, Fuel records), and apply any feature choices already named
-   in the request. Also available features (Vehicle assignments, Annual
-   safety inspections, Technician labor time, Parts stock, Vehicle sale and
-   disposal, Inspection schedules, Warranty coverage, Parts purchase orders)
-   are included only when the request or questionnaire chooses them.
+   core features and the common features (Outside repairs, Vehicle renewals,
+   Vehicle assignments, Fuel tracking, Maintenance programs, Parts
+   inventory, Parts used on repairs, Technician labor time), and apply any
+   feature choices already named in the request. Also available features
+   (Warranties, Accidents, Vehicle expenses, Inspection schedules, Recalls,
+   Engine fault codes, Purchase orders, Vehicle downtime) are included only
+   when the request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -278,3 +320,21 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write
+   `fleet-maintenance-management-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.

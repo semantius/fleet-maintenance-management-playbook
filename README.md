@@ -1,8 +1,8 @@
 # Fleet Maintenance Management Playbook
 
 Free Fleet Maintenance Management playbook skill: give it to Meta Muse, Grok
-Bot or Claude Code and your agent builds it for you: Vehicle, Department,
-Location, Meter Reading, and more.
+Bot or Claude Code and your agent builds it for you: Vehicles, Departments,
+Locations, Maintenance Schedules, and more.
 
 Keep every vehicle on the road and control what each mile costs to maintain.
 Your agent builds it as a module on
@@ -14,20 +14,21 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Fleet Maintenance Management module. The common setup includes
-Vehicle register, Meter readings, Preventive maintenance schedules, Work
-orders, Outside shop repairs, Parts used on repairs, Registration and permit
-renewals, Shared maintenance programs, Problem reports, Technician work
-assignment, Driver vehicle inspections, Fuel records.
+Vehicle register, Preventive maintenance, Work orders, Meter readings,
+Issues, Vehicle inspections, Outside repairs, Vehicle renewals, Vehicle
+assignments, Fuel tracking, Maintenance programs, Parts inventory, Parts
+used on repairs, Technician labor time.
 
-Common setup entities: Vehicle, Department, Location, Meter Reading,
-Maintenance Schedule, Service Task, Work Order, Work Order Task, Vendor,
-Part, Work Order Part, Vehicle Renewal, Maintenance Program, Maintenance
-Program Task, Vehicle Issue, Driver, Technician, Inspection Form, Vehicle
-Inspection, Inspection Form Item, Inspection Result, Fuel Entry.
+Common setup entities: Vehicles, Departments, Locations, Maintenance
+Schedules, Meter Readings, Service Tasks, Work Orders, Work Order Tasks,
+Issues, Inspection Form Items, Inspection Forms, Inspection Results,
+Inspections, Vendors, Vehicle Renewals, Drivers, Vehicle Assignments, Fuel
+Entries, Maintenance Programs, Program Services, Stock Levels, Stock
+Movements, Parts, Stockrooms, Work Order Parts, Labor Entries, Technicians.
 
-Also available in the questionnaire: Vehicle assignments, Annual safety
-inspections, Technician labor time, Parts stock, Vehicle sale and disposal,
-Inspection schedules, Warranty coverage, Parts purchase orders.
+Also available in the questionnaire: Warranties, Accidents, Vehicle
+expenses, Inspection schedules, Recalls, Engine fault codes, Purchase
+orders, Vehicle downtime.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
